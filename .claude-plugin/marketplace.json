@@ -9,7 +9,7 @@
     {
       "name": "t3-fleet",
       "source": "./plugins/t3-fleet",
-      "description": "Onboard, heal, and dispatch work to T3 Code fleet boxes over the tailnet.",
+      "description": "Onboard and heal T3 Code fleet boxes, and take PRs to ready (full-stop) or modernize old ones.",
       "category": "infrastructure",
       "tags": ["t3-code", "tailscale", "fleet"]
     },
