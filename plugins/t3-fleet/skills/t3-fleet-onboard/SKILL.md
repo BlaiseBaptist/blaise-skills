@@ -1,6 +1,6 @@
 ---
 name: t3-fleet-onboard
-description: Onboard a machine to Blaise's T3 Code fleet, or diagnose and repair a fleet host's T3 service, Tailscale access, or scheduled skill sync. Use for host operations, not general T3 product or provider feature questions.
+description: Set up or repair T3 Code fleet hosts.
 ---
 
 # T3 fleet onboarding and repair
