@@ -17,7 +17,7 @@ boxes have no GitHub SSH key. Both commands are idempotent.
 
 | Plugin     | Skills                                          | Install on          |
 | ---------- | ----------------------------------------------- | ------------------- |
-| `t3-fleet` | `t3-fleet-onboard`, `full-stop`, `modernize`     | every box         |
+| `t3-fleet` | `t3-fleet-onboard`, `full-stop`, `modernize`, `catch-up` | every box |
 | `desktop`  | `screenshot`                                    | boxes with a display |
 
 Plugin skills are namespaced: `/t3-fleet:t3-fleet-onboard`, not `/t3-fleet-onboard`.
@@ -29,11 +29,13 @@ delegation skill is installed.
 
 `full-stop` and `modernize` come from Theo's
 [t3dotgg/tstack](https://github.com/t3dotgg/tstack) at commit `11e37a7`
-(MIT; see `plugins/t3-fleet/LICENSE-tstack`). `full-stop` needs tstack's
+(MIT; see `plugins/t3-fleet/LICENSE-tstack`). `catch-up` comes from the same repo
+at commit `b4260d8`. `full-stop` needs tstack's
 `full-send`, `sol-loop`, `file-pr`, `babysit-pr` (with its `pr-wait` script),
 and `leaving-pr-comments`. Those are bundled under `full-stop/references/` and
 `full-stop/scripts/`, not installed as skills, so they never trigger on their
-own and `full-send`'s merge permission is never active.
+own and `full-send`'s merge permission is never active. `catch-up` uses
+`full-stop`'s bundled PR-comment rules.
 
 Local patches, to reapply when updating from upstream:
 

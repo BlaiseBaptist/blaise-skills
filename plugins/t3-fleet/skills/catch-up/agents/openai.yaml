@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch up"
+  short_description: "Get back into an old thread, or close it out"
+  default_prompt: "Use $t3-fleet:catch-up to check whether this thread's work is still needed, then either close it out or modernize it and tell me where it stands."

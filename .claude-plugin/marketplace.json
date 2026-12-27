@@ -9,7 +9,7 @@
     {
       "name": "t3-fleet",
       "source": "./plugins/t3-fleet",
-      "description": "Onboard and heal T3 Code fleet boxes, and take PRs to ready (full-stop) or modernize old ones.",
+      "description": "Onboard and heal T3 Code fleet boxes, take PRs to ready (full-stop), modernize old ones, or catch up on old threads (catch-up).",
       "category": "infrastructure",
       "tags": ["t3-code", "tailscale", "fleet"]
     },
