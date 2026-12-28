@@ -17,13 +17,12 @@ boxes have no GitHub SSH key. Both commands are idempotent.
 
 | Plugin     | Skills                                          | Install on          |
 | ---------- | ----------------------------------------------- | ------------------- |
-| `t3-fleet` | `t3-fleet-onboard`, `full-stop`, `modernize`, `catch-up` | every box |
+| `t3-fleet` | `t3-fleet-onboard`, `full-stop`, `modernize`, `catch-up`, `write-as-blaise`, `delegate`, `mail` | every box |
 | `desktop`  | `screenshot`                                    | boxes with a display |
 
 Plugin skills are namespaced: `/t3-fleet:t3-fleet-onboard`, not `/t3-fleet-onboard`.
 In Codex, invoke `$t3-fleet:t3-fleet-onboard`.
-Agent delegation uses T3 Code's built-in tools and instructions; no custom
-delegation skill is installed.
+Delegation uses T3 Code's built-in tools; `delegate` only sets our defaults.
 
 ## Skills from tstack
 
