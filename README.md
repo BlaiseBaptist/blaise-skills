@@ -22,6 +22,8 @@ boxes have no GitHub SSH key. Both commands are idempotent.
 
 Plugin skills are namespaced: `/t3-fleet:t3-fleet-onboard`, not `/t3-fleet-onboard`.
 In Codex, invoke `$t3-fleet:t3-fleet-onboard`.
+Antigravity loads the `t3-fleet` skills from Claude's marketplace copy, through
+`~/.gemini/config/skills.json`, which `T3_code_improvements` syncs.
 Delegation uses T3 Code's built-in tools; `delegate` only sets our defaults.
 
 ## Skills from tstack
