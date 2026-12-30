@@ -6,11 +6,24 @@ description: Use when the user says "sol loop".
 # sol-loop
 
 This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
+sometimes after) filing a pull request. tl;dr - use a second model to review
 your code in a loop.
 
-Make the most minimal possible changes to appease the Sol reviewers. Be careful
+Make the most minimal possible changes to appease the reviewer. Be careful
 of scope creep and don't be scared to push back.
+
+## Reviewer
+
+- **GPT 6.3 Astra at `low`**: provider `codex`, model `gpt-6.3-astra`,
+  `target.options` `reasoningEffort: "low"`, `serviceTier: "default"`.
+- **Backup, Claude Opus 5.6 at `low`**: provider `claudeAgent`, model
+  `claude-opus-5-6`, `target.options` `effort: "low"`. Use it only when Astra
+  is unavailable, out of usage, or its task fails. Disagreeing with Astra's
+  review is not a failure.
+
+These are fixed choices and override the `delegate` skill's model and effort
+defaults. Use something else only if the user names it. If neither can run,
+report the blocker. Do not substitute a third model.
 
 ## Budget
 
@@ -21,7 +34,7 @@ of scope creep and don't be scared to push back.
   the user asks.
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
-- One reviewer only. Sol must not start subagents or reviewers.
+- One reviewer at a time. It must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
 ## 1. Scope
@@ -43,25 +56,22 @@ Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
-## 2. Start Sol
+## 2. Start the reviewer
 
-In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user
-named a version. Do not hardcode an ID. Record provider, model, and effort
-only if exposed. Use `delegate_task` every round (`role: "review"`,
-`mode: "async"`), with
-`target.options.reasoningEffort: "medium"` and `serviceTier: "default"`
-unless the user names another effort. Save `taskId`. New `clientRequestId` per round.
+In T3, call `orchestrator_capabilities` to confirm the reviewer is available.
+Use `delegate_task` every round (`role: "review"`, `mode: "async"`) with the
+target from "Reviewer". Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use
 `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
 
 If T3 tools are not listed, try one direct capability call. Outside T3, use
-a native Sol subagent and keep its ID. In Claude Code, use a custom subagent
-only if it is set up to run Sol. If no route runs Sol, report the blocker. Do
-not substitute a model.
+a native subagent that runs the reviewer model at `low` and keep its ID. If no
+route runs Astra, use the backup.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
-approval. On failure, cancel, verify stop, restart with the ledger.
+approval. On failure, cancel, verify stop, then restart with
+the backup and the ledger. Stay on the backup for the remaining rounds.
 
 Round 1 brief (T3 children get no history):
 
@@ -99,7 +109,7 @@ Start one only if budget remains and a blocker or should is open, behavior code
 changed, or approval does not cover the current behavior diff. Use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell Sol: open ids and changed code only.
+diff, and the change since last round. Tell the reviewer: open ids and changed code only.
 Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
@@ -113,5 +123,5 @@ Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. Do not add a review or model line to the
 PR.
 
-Report: rounds, model, what Sol changed, diff size before/after, fixed and
+Report: rounds, model, what the review changed, diff size before/after, fixed and
 declined findings with reasons, usage if exposed (else say not), pushed or not.

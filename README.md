@@ -17,7 +17,7 @@ boxes have no GitHub SSH key. Both commands are idempotent.
 
 | Plugin     | Skills                                          | Install on          |
 | ---------- | ----------------------------------------------- | ------------------- |
-| `t3-fleet` | `t3-fleet-onboard`, `full-stop`, `modernize`, `catch-up`, `write-as-blaise`, `delegate`, `mail` | every box |
+| `t3-fleet` | `t3-fleet-onboard`, `full-send`, `full-stop`, `modernize`, `catch-up`, `write-as-blaise`, `delegate`, `mail` | every box |
 | `desktop`  | `screenshot`                                    | boxes with a display |
 
 Plugin skills are namespaced: `/t3-fleet:t3-fleet-onboard`, not `/t3-fleet-onboard`.
@@ -28,22 +28,25 @@ Delegation uses T3 Code's built-in tools; `delegate` only sets our defaults.
 
 ## Skills from tstack
 
-`full-stop` and `modernize` come from Theo's
+`full-send`, `full-stop` and `modernize` come from Theo's
 [t3dotgg/tstack](https://github.com/t3dotgg/tstack) at commit `11e37a7`
 (MIT; see `plugins/t3-fleet/LICENSE-tstack`). `catch-up` comes from the same repo
-at commit `b4260d8`. `full-stop` needs tstack's
-`full-send`, `sol-loop`, `file-pr`, `babysit-pr` (with its `pr-wait` script),
-and `leaving-pr-comments`. Those are bundled under `full-stop/references/` and
-`full-stop/scripts/`, not installed as skills, so they never trigger on their
-own and `full-send`'s merge permission is never active. `catch-up` uses
+at commit `b4260d8`. `full-stop` follows
+`full-send` but never merges. Both need tstack's `sol-loop`, `file-pr`,
+`babysit-pr` (with its `pr-wait` script), and `leaving-pr-comments`. Those are
+bundled under `full-stop/references/` and `full-stop/scripts/`, not installed as
+skills, so they never trigger on their own. `catch-up` uses
 `full-stop`'s bundled PR-comment rules.
 
 Local patches, to reapply when updating from upstream:
 
 - No model, harness, or AI attribution anywhere: removed file-pr's
   "Created with" line, sol-loop's review line, and the comment callout.
-- sol-loop delegates at `reasoningEffort: "medium"`, standard service tier.
-- `full-stop` triggers only on an explicit request, not a closing "Full stop."
+- sol-loop reviews with GPT 6.3 Astra at `low`, standard service tier, and falls
+  back to Claude Opus 5.6 at `low`.
+- `full-send` keeps its review step, which upstream dropped by `b4260d8`.
+- `full-send` and `full-stop` trigger only on an explicit request, not as
+  emphasis.
 - Cross-skill references point at the bundled files; Codex prompts use the
   `t3-fleet:` namespace.
 

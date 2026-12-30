@@ -1,6 +1,6 @@
 {
   "name": "t3-fleet",
-  "description": "Onboard and heal T3 Code fleet boxes, take PRs to ready (full-stop), modernize old ones, or catch up on old threads (catch-up).",
+  "description": "Onboard and heal T3 Code fleet boxes, take PRs to ready (full-stop) or merged (full-send), modernize old ones, or catch up on old threads (catch-up).",
   "author": { "name": "Blaise Baptist" },
   "repository": "https://github.com/BlaiseBaptist/blaise-skills",
   "license": "MIT",

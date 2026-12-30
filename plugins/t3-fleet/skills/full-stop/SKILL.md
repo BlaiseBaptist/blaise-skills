@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Use when the user explicitly asks for "full stop": take a change to a PR that is ready for them to merge, without merging. Not for "full stop" used as emphasis.
+description: Use when the user explicitly asks for "full stop", to take a change to a PR that is ready for them to merge, without merging. Not for "full stop" used as emphasis.
 ---
 
 # Full Stop
@@ -9,7 +9,7 @@ Do the same work as `full-send`, but stop with the PR ready for the user to merg
 Never merge it.
 
 `SKILL_DIR` is this skill's directory. Read
-[full-send](references/full-send.md) and follow its workflow, proof rules,
+[full-send](../full-send/SKILL.md) and follow its workflow, proof rules,
 review, and babysitting steps. An explicit "full stop" request authorizes that
 work without a separate "full send" request. That includes full-send's
 testing permission. A "full stop" request is the permission for the test
@@ -17,6 +17,7 @@ methods Proof needs, even when a project file says to ask first, for
 example before computer use. Use those methods directly. Its merge
 permission does not apply. The overrides below take precedence.
 
+The reviewer is GPT 6.3 Astra at low, with Claude Opus 5.6 at low as backup.
 The other workflows it names are bundled here, not installed as skills:
 [sol-loop](references/sol-loop.md), [file-pr](references/file-pr.md),
 [babysit-pr](references/babysit-pr.md), and

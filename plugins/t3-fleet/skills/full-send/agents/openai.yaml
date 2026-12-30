@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full Send"
+  short_description: "Prove, review, file, babysit, and merge a PR unattended"
+  default_prompt: "Use $t3-fleet:full-send to take this to a merged PR. I am not watching this thread."

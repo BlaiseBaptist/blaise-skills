@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Trigger this if the user says 'full send'.
+description: Use when the user explicitly asks for "full send", to take a change all the way to a merged PR, unattended. Not for "full send" used as emphasis.
 ---
 
 # Full Send
@@ -9,6 +9,10 @@ If the user triggered this, it's because they are not watching this thread, and
 they want you to complete the work end-to-end autonomously. Your updates and
 your final message go unread until long after you stop. You own the work from
 its current state to a merged PR.
+
+The workflows below are bundled with the `full-stop` skill, not installed as
+skills. Read each when its step comes up. Never add model, harness, or AI
+attribution to commits, PR descriptions, or comments.
 
 If the user did not explicitly request "full send" in some clear way, do not
 assume full autonomy. If they did, everything below applies.
@@ -46,11 +50,12 @@ one appears.
    smallest change that works. Fix the case that happened, not every case
    that could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Follow [sol-loop](sol-loop.md) to verify changes.
-4. **File the PR** with [file-pr](file-pr.md). Rebase onto the latest default
+3. **Get feedback.** Follow [sol-loop](../full-stop/references/sol-loop.md) to verify changes.
+   The reviewer is GPT 6.3 Astra at low, with Claude Opus 5.6 at low as backup.
+4. **File the PR** with [file-pr](../full-stop/references/file-pr.md). Rebase onto the latest default
    branch first. Add one short line to the description that says how you proved
    the change.
-5. **Babysit the PR** with [babysit-pr](babysit-pr.md). Fix real findings and CI
+5. **Babysit the PR** with [babysit-pr](../full-stop/references/babysit-pr.md). Fix real findings and CI
    failures. Get proof for each fix before you push it.
 6. **Merge** when the merge gate passes.
 7. **Report** in your final message: the PR link, the merge commit, your proof,
@@ -58,7 +63,7 @@ one appears.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from [babysit-pr](babysit-pr.md), so something wakes you when the PR changes. In T3
+watcher from [babysit-pr](../full-stop/references/babysit-pr.md), so something wakes you when the PR changes. In T3
 Code that is `watch_pull_request`. If you stop before the merge, call
 `unwatch_pull_request` first.
 
