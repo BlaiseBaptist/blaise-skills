@@ -11,10 +11,18 @@ time. When the user mentions "the screenshot", open that file with your
 image viewer instead of asking them to paste it. The `Print` key keeps
 timestamped copies in `~/Pictures`.
 
-## Taking your own
+## Your own apps
 
-Use this to check a visual change, such as a waybar or sway config edit,
-before reporting it done.
+Where `agent-screen` is installed (`archlinux`), your shell points to a hidden
+screen of your own. Open apps with `agent-screen run <command>` and capture them
+with `agent-screen shot [file]`. See `agent-screen help`.
+
+## Blaise's desktop
+
+Use this to check a visual change to the real desktop, such as a waybar or sway
+config edit, before reporting it done. Where `agent-screen` is installed, put
+`agent-screen live` before every command below, for example
+`agent-screen live grim out.png`. Without it you capture your hidden screen.
 
 - Full screen: `grim out.png`. One monitor: `grim -o <output> out.png`, with
   names from `swaymsg -t get_outputs`. A region: `grim -g "0,0 1920x30" out.png`.
